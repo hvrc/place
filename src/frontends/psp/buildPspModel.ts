@@ -29,12 +29,17 @@ const socialIcon: Record<string, string> = {
 };
 
 // A project's dwell backdrop: its live site (link) and/or media, unless the
-// project opts out. The engine decides iframe-vs-media (and skips un-embeddable
-// links like GitHub) at render time.
+// project opts out. GitHub links aren't embeddable, so a project whose only
+// link is GitHub (and has no media) gets NO backdrop — otherwise it would arm
+// the dwell/loading state for something that can never render (e.g. pngtoplt).
+function isEmbeddable(link?: string): boolean {
+  return !!link && !/github\.com/i.test(link);
+}
 function projectBackdrop(p: Project): BackdropSpec | null {
   if (p.noBackdrop) return null;
-  if (!p.link && !p.media) return null;
-  return { link: p.link, media: p.media };
+  const link = isEmbeddable(p.link) ? p.link : undefined;
+  if (!link && !p.media) return null;
+  return { link, media: p.media };
 }
 
 function toDrillItem(p: Project): DrillItem {

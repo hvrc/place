@@ -45,6 +45,8 @@ next-env.d.ts
 misc/
 
 # Specific project files
-public/images/hom
+# NOTE: do NOT exclude public/images/hom or public/images/logos — they are served
+# at runtime (the /hom grid reads images/hom/thumbs/*, experience cards read
+# images/logos/*). Excluding them makes the static server fall back to index.html
+# for those requests, so the images silently break in prod.
 public/videos/demos/unoptimized
-public/images/logos

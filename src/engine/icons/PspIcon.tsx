@@ -44,6 +44,7 @@ export function PspIcon({
       alt=""
       aria-hidden="true"
       draggable={false}
+      decoding="async"
       style={{
         height: size,
         width: "auto",

@@ -163,6 +163,7 @@ export function Backdrop() {
                     src={shown.link}
                     title={shown.id}
                     allow="autoplay"
+                    loading="lazy"
                   />
                 </div>
               ) : (
@@ -173,6 +174,7 @@ export function Backdrop() {
                   src={shown.link}
                   title={shown.id}
                   allow="autoplay"
+                  loading="lazy"
                 />
               )}
 

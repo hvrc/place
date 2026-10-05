@@ -21,7 +21,9 @@ export default function Hom() {
               src={`/images/hom/thumbs/${name}.jpeg`}
               alt={name}
               loading="lazy"
-              className="w-full h-auto object-cover cursor-pointer"
+              decoding="async"
+              className="w-full h-auto object-cover cursor-pointer opacity-0 transition-opacity duration-500"
+              onLoad={(e) => e.currentTarget.classList.remove("opacity-0")}
             />
           </div>
         ))}

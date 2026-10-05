@@ -11,12 +11,18 @@ import styles from "@engine/styles/menu.module.css";
  *  text is set in rem, so it doesn't shrink with the layout. */
 const LABEL_CLEARANCE = 116;
 
-function Thumb({ media }: { media?: MenuMedia }) {
+function Thumb({ media, play = false }: { media?: MenuMedia; play?: boolean }) {
   if (!media) return <div className={styles.pmThumbFill} />;
   if (media.type === "image") {
-    return <img className={styles.pmThumbFill} src={media.src} alt="" />;
+    return (
+      <img className={styles.pmThumbFill} src={media.src} alt="" loading="lazy" decoding="async" />
+    );
   }
-  // every thumbnail plays, even in the small preview form
+  // Only the focused thumbnail streams and plays. The rest load just enough to
+  // show their first frame (`preload="metadata"`, no autoplay) — otherwise every
+  // demo video in the strip downloads and plays at once, which is what made the
+  // menu crawl on prod. `play` flips a thumbnail to full streaming when it's the
+  // one in focus; React swaps the element's attributes in place.
   return (
     <video
       className={styles.pmThumbFill}
@@ -25,8 +31,8 @@ function Thumb({ media }: { media?: MenuMedia }) {
       muted
       loop
       playsInline
-      autoPlay
-      preload="auto"
+      autoPlay={play}
+      preload={play ? "auto" : "metadata"}
     />
   );
 }
@@ -136,7 +142,7 @@ export function ThumbnailStrip({ groupId }: { groupId: string }) {
               }}
               aria-current={active}
             >
-              <Thumb media={p.media} />
+              <Thumb media={p.media} play={active} />
               {highlight && <span className={styles.pmThumbGlow} />}
             </motion.button>
 
