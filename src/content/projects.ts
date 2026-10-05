@@ -115,6 +115,16 @@ export const projects: Project[] = [
     media: { type: "image", src: `${IMG}/bunshi_demo_1.png`, alt: "Bunshi Demo" },
   },
   {
+    id: "takeawalk",
+    title: "take a walk",
+    blurb: "Shared GPS walks with photo polaroids",
+    link: "https://walk.hvrc.place/",
+    github: "https://github.com/hvrc/takeawalk",
+    description:
+      "Phone-first app for walking together: your routes draw live on a shared map, and photos taken along the way become polaroids pinned where you took them<br/>Using <b>React, MapLibre GL, Firebase, Google Cloud Platform</b>",
+    media: { type: "image", src: `${IMG}/takeawalk_demo.png`, alt: "take a walk Demo" },
+  },
+  {
     id: "loan-reports",
     title: "Loan Reports",
     blurb: "Generates and visualizes custom loan reports",

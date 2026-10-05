@@ -21,6 +21,12 @@ const COMPACT_W = 720;
  * and any denser is unreadable.
  */
 const DENSITY = 0.67;
+/**
+ * Desktop is shown as if the browser were at 150% zoom: lay out against a
+ * viewport this much smaller, then draw px and rem this much bigger, which is
+ * exactly what browser zoom does. Phones (compact) are left at 1.
+ */
+const ZOOM = 1.5;
 
 /** Soft-focus blur at full size, in px. */
 const SOFT_BLUR = 0.45;
@@ -107,10 +113,11 @@ export function lengthToPx(value: string, width: number): number {
 
 function metricsFor(w: number, h: number): Metrics {
   const compact = w < COMPACT_W;
-  const density = compact ? 1 : DENSITY;
-  const fit = Math.min(Math.min(w / DESIGN_W, h / DESIGN_H), 1);
+  const zoom = compact ? 1 : ZOOM;
+  const density = compact ? 1 : DENSITY * zoom;
+  const fit = Math.min(Math.min(w / zoom / DESIGN_W, h / zoom / DESIGN_H), 1);
   // floor AFTER density, or a small tablet ends up drawn smaller than a phone
-  const scale = clamp(fit * density, MIN_SCALE, 1);
+  const scale = clamp(fit * (compact ? 1 : DENSITY), MIN_SCALE, 1) * zoom;
   const px = (n: number) => Math.round(n * scale);
 
   const CATEGORY_SPACING = px(196);
