@@ -22,11 +22,11 @@ const COMPACT_W = 720;
  */
 const DENSITY = 0.67;
 /**
- * Desktop is shown as if the browser were at 150% zoom: lay out against a
+ * Desktop is shown as if the browser were at 125% zoom: lay out against a
  * viewport this much smaller, then draw px and rem this much bigger, which is
  * exactly what browser zoom does. Phones (compact) are left at 1.
  */
-const ZOOM = 1.5;
+const ZOOM = 1.25;
 
 /** Soft-focus blur at full size, in px. */
 const SOFT_BLUR = 0.45;
