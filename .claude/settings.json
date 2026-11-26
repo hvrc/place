@@ -1,0 +1,10 @@
+{
+  "extraKnownMarketplaces": {
+    "hvrc-mods": {
+      "source": { "source": "github", "repo": "hvrc/claude-mods" }
+    }
+  },
+  "enabledPlugins": {
+    "file-pane@hvrc-mods": true
+  }
+}
